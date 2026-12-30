@@ -161,4 +161,9 @@ Clear communication, teamwork and a willingness to learn.</p></section>
  <form class="contact" action="https://script.google.com/macros/s/AKfycby8axcCHpnug8qZz2zfXswRMIq7Kt_HnNZ7zdiMglQJ6CZ6JW1MKMqCIBxHi0H3XS0p6A/exec" method="POST"><input type="hidden" name="access_key" value=""><input type="hidden" name="subject" value="New message from your portfolio"><label>Your name<input name="name" required=""></label><label>Your email<input type="email" name="email" required=""></label><label>Your message<textarea name="message" rows="4" required=""></textarea></label><button class="btn main">Send message</button><p role="status"></p></form>
  <div class="actions links"><a class="btn main" href="mailto:kumarakurucma@gmail.com" target="_blank" rel="noopener">Email me</a></div></section>
 </main>
-<footer class="wrap">Kumaraguru</footer></body></html>
+<footer class="wrap">Kumaraguru</footer><script>(function siteForm(){document.addEventListener("submit",async e=>{const f=e.target;if(!f.matches(".contact"))return;e.preventDefault();
+ const note=f.querySelector("[role=status]"),btn=f.querySelector("button");btn.disabled=true;note.textContent="Sending...";
+ try{const r=await fetch(f.action,{method:"POST",body:new URLSearchParams(new FormData(f))});const j=await r.json();if(!(j.ok||j.success))throw 0;
+  f.reset();note.textContent="Thank you! Your message has been sent. I will get back to you soon."}
+ catch(x){note.textContent="Your message did not send. Please try again or email me."}
+ btn.disabled=false})})()</script></body></html>
